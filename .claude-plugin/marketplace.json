@@ -1,10 +1,10 @@
 {
   "name": "roblox-skills",
   "owner": {
-    "name": "JoCoding-Inc"
+    "name": "RoDesigner"
   },
   "metadata": {
-    "description": "Roblox game-dev skills for Claude Code from RoDesigner by JoCoding: idea to release, with live market research, Studio MCP workflow, engine and policy rules, and field-tested pitfalls.",
+    "description": "Roblox game-dev skills for Claude Code from RoDesigner: idea to release, with live market research, Studio MCP workflow, engine and policy rules, and field-tested pitfalls.",
     "version": "1.11.0"
   },
   "plugins": [
@@ -14,7 +14,7 @@
       "description": "Roblox game dev with an AI agent from idea to live ops: tool check and project intake, live market and keyword research, staged pipeline, engine rules, combat, rounds and teleports, saves, NPCs, feel, audio, fun effects and reveals, character motion, Studio MCP/Assistant, design and launch policy, release automation, Blender export, store art, typography, mobile-first UI, stud UI and field-tested pitfalls.",
       "version": "1.11.0",
       "author": {
-        "name": "JoCoding"
+        "name": "RoDesigner"
       },
       "repository": "https://github.com/RoDesignerAI/roblox-skills",
       "license": "MIT",
