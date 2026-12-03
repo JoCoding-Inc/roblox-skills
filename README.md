@@ -1,36 +1,8 @@
 # roblox-skills
 
-Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com) by JoCoding: made and tested in Claude Code, and loadable in Codex. They cover the whole path from planning interview to release, with what we learned shipping test games.
+![roblox-skills: game UI, effects, icons and a loading screen from the examples in these skills](docs/banner.png)
 
-| Skill | Use it for |
-|---|---|
-| `roblox-game-pipeline` | Run first: staged game-development workflow (tool check, vision, live-market and platform-fit advice, style board with eight reference lane cards, four basic UI style cards and a Studio UI mockup script, cinematics and small decisions as decision cards, choice of auto/staged and solo/subagents, plan, build loop with evidence, release) |
-| `roblox-market-research` | Judge an idea against the live market: trending and rising charts, keyword competition, competitor teardown, hit decay curves, and a catalog of sites and public APIs for Roblox charts and keywords. `scripts/market.py` needs only Python 3 |
-| `roblox-combat-tools` | Weapons and Tools, hit detection, server validation, lag compensation and Server Authority caveats |
-| `roblox-match-flow` | Rounds, lobbies, matchmaking and teleports, reserved servers, leaderboards, AFK and shutdown handling |
-| `roblox-cinematics` | Whether and how to add intros, boss reveals and unlock moments: questions, budgets, shot list, skip and restore rules, testing through Studio MCP |
-| `roblox-data-saves` | Player saves: what to store, DataStore layout, session lock, retries, schema versions and migrations, test cases, limits, deletion rules |
-| `roblox-bots-npcs` | NPCs, enemies, allies and bot fill so a solo player never waits in an empty server: pathfinding, state machines, server cost, tests |
-| `roblox-feel-audio-vfx` | Game feel: feedback map, particle and effect budgets, lighting and atmosphere, mobile checklist |
-| `roblox-audio` | Game audio: event sound map with stable ids, mix and starting volumes, buses and ducking (Audio API), loops and music, Sound vs AudioPlayer, phone budgets, Creator Store sourcing and rights, measuring in Studio |
-| `roblox-fun-effects` | Make effects fun, not only working: fun card, rarity tier ladder, roll and hatch reveal beats, auras and status others see, announcements and clip sharing, mutations, hit stop and finishers, odds and flashing guard rails |
-| `roblox-character-design` | How characters, creatures, enemies, robots and towers look: silhouette at play distance, size against the avatar, menace or cute, role and tier by shape, one style across a roster, parts for animation, crowd and boss budgets, tool bake-off |
-| `roblox-character-motion` | Custom character motions (exercise loops, sitting, interactions, emotes): which authoring path, contact-first solve and bake (tested push-up baker), runtime IK, upload for live servers, measuring contacts |
-| `roblox-project-intake` | Run first: tool check (Studio, Studio MCP and git required; Script Sync or Rojo, Blender MCP, Open Cloud key optional) with step-by-step setup from the live docs, interview about the game, audience and art sources, writes `docs/brief.md` and a project `CLAUDE.md` |
-| `roblox-engine-2026` | Current engine rules: task scheduler, deferred events, Parallel Luau, types, flex layouts and UI styling, Input Action System, streaming, memory budgets, remote security and server-side exploit detection, Server Authority, platform chat change, status board of betas and rollouts |
-| `roblox-dev-workflow` | Idea to live ops in 9 phases, project layout, and which tool makes each asset (Cube, procedural models, Blender, Creator Store) |
-| `roblox-studio-ai-tools` | Built-in Studio MCP server (setup, full tool map), Assistant (Planning Mode, skills, BYOK), generation commands, headless Luau |
-| `roblox-design-and-launch` | Core loops, prototyping, onboarding, monetization and DevEx, content maturity and age rules, AI rules, icon/thumbnail and publish checklist, localization setup. `scripts/l10n_sync.py` pushes UI text to the translation table |
-| `roblox-launch-benchmarks` | Pre-launch checklist with values measured from live top-chart games: thumbnails, description length, players per server, game pass count and prices, like ratio. Refresh scripts in the skill's `scripts/` |
-| `roblox-release-automation` | What an agent can automate in a release (Open Cloud publish, server restart, passes, products, config) vs what the user must do (create game, maturity questionnaire, icon, thumbnails, public release), API key scopes per step, and what to ask when a permission is missing |
-| `roblox-pitfalls` | Field notes: Open Cloud publish 409, Studio vs live asset loading, Creator Store 403, testing through Studio MCP with bot scenarios, Roblox Cube mesh generation, teleport/DataStore/light/texture/terrain limits |
-| `roblox-blender-export` | Blender meshes into Studio: scale, pivot, axis, FBX export call, palette textures, triangle budgets, upload |
-| `roblox-store-art-pack` | Any genre: Creator Store picks and quarantine, map composition check, game icon and thumbnails. Bright world palette for simulator/tycoon games |
-| `roblox-ui-typography` | Fonts and text for any genre: built-in and Creator Store fonts (no uploads), display and body pair per genre, phone readability, stroke and text performance, numbers, fonts for Korean and other languages |
-| `roblox-ui-mobile` | Phone-first UI for any genre: which Device Simulator presets to test on and why (player share, real safe frames), build order, HUD around the touch controls, how panels open (size, dim or blur, which HUD stays, close, grid, timing) with a tested PanelStage module, keyboard, tablet and desktop differences |
-| `roblox-ui-layout` | Any genre: one placement and size standard for phone, tablet, desktop and console, with Roblox's reserved zones in px (top bar, thumbstick, jump, hotbar, chat), insets, scaling, touch and text floors, TV-safe area and a device check script |
-| `roblox-ui-genre-studs` | Simulator/tycoon games only: stud-style UI with outlines, lips, gradients, HUD zones, motion |
-| `roblox-ui-genre-scifi` | Sci-fi, military, tower defense and shooter UI without uploads: cut-corner glass panels, hazard stripes, segmented wave bars (tested script), store frame art vs primitives, look check against the mockup |
+Agent skills for building Roblox games with an AI agent, from [RoDesigner](https://rodesigner.com): made and tested in Claude Code, and loadable in Codex. They cover the whole path from planning interview to release, with what we learned shipping test games.
 
 ## Install
 
@@ -70,6 +42,38 @@ Codex picks a skill from its `description`; to be sure, name it: `$roblox-game-p
 - After the first session, intake writes a project `CLAUDE.md` (Codex: `AGENTS.md`) whose first line marks the folder as a Roblox project, so "I'm making a game" alone is enough there.
 - The first step is a tool check: the agent shows which tools are connected, says what each one unlocks, sets up the required ones with you, and lets you skip optional ones.
 - When the plan is done, the agent asks what to see first: a core-fun prototype to playtest, concept images, a concept trailer, or straight to the full build.
+
+## Skills
+
+| Skill | Use it for |
+|---|---|
+| `roblox-game-pipeline` | Run first: staged game-development workflow (tool check, vision, live-market and platform-fit advice, style board with eight reference lane cards, four basic UI style cards and a Studio UI mockup script, cinematics and small decisions as decision cards, choice of auto/staged and solo/subagents, plan, build loop with evidence, release) |
+| `roblox-market-research` | Judge an idea against the live market: trending and rising charts, keyword competition, competitor teardown, hit decay curves, and a catalog of sites and public APIs for Roblox charts and keywords. `scripts/market.py` needs only Python 3 |
+| `roblox-combat-tools` | Weapons and Tools, hit detection, server validation, lag compensation and Server Authority caveats |
+| `roblox-match-flow` | Rounds, lobbies, matchmaking and teleports, reserved servers, leaderboards, AFK and shutdown handling |
+| `roblox-cinematics` | Whether and how to add intros, boss reveals and unlock moments: questions, budgets, shot list, skip and restore rules, testing through Studio MCP |
+| `roblox-data-saves` | Player saves: what to store, DataStore layout, session lock, retries, schema versions and migrations, test cases, limits, deletion rules |
+| `roblox-bots-npcs` | NPCs, enemies, allies and bot fill so a solo player never waits in an empty server: pathfinding, state machines, server cost, tests |
+| `roblox-feel-audio-vfx` | Game feel: feedback map, particle and effect budgets, lighting and atmosphere, mobile checklist |
+| `roblox-audio` | Game audio: event sound map with stable ids, mix and starting volumes, buses and ducking (Audio API), loops and music, Sound vs AudioPlayer, phone budgets, Creator Store sourcing and rights, measuring in Studio |
+| `roblox-fun-effects` | Make effects fun, not only working: fun card, rarity tier ladder, roll and hatch reveal beats, auras and status others see, announcements and clip sharing, mutations, hit stop and finishers, odds and flashing guard rails |
+| `roblox-character-design` | How characters, creatures, enemies, robots and towers look: silhouette at play distance, size against the avatar, menace or cute, role and tier by shape, one style across a roster, parts for animation, crowd and boss budgets, tool bake-off |
+| `roblox-character-motion` | Custom character motions (exercise loops, sitting, interactions, emotes): which authoring path, contact-first solve and bake (tested push-up baker), runtime IK, upload for live servers, measuring contacts |
+| `roblox-project-intake` | Run first: tool check (Studio, Studio MCP and git required; Script Sync or Rojo, Blender MCP, Open Cloud key optional) with step-by-step setup from the live docs, interview about the game, audience and art sources, writes `docs/brief.md` and a project `CLAUDE.md` |
+| `roblox-engine-2026` | Current engine rules: task scheduler, deferred events, Parallel Luau, types, flex layouts and UI styling, Input Action System, streaming, memory budgets, remote security and server-side exploit detection, Server Authority, platform chat change, status board of betas and rollouts |
+| `roblox-dev-workflow` | Idea to live ops in 9 phases, project layout, and which tool makes each asset (Cube, procedural models, Blender, Creator Store) |
+| `roblox-studio-ai-tools` | Built-in Studio MCP server (setup, full tool map), Assistant (Planning Mode, skills, BYOK), generation commands, headless Luau |
+| `roblox-design-and-launch` | Core loops, prototyping, onboarding, monetization and DevEx, content maturity and age rules, AI rules, icon/thumbnail and publish checklist, localization setup. `scripts/l10n_sync.py` pushes UI text to the translation table |
+| `roblox-launch-benchmarks` | Pre-launch checklist with values measured from live top-chart games: thumbnails, description length, players per server, game pass count and prices, like ratio. Refresh scripts in the skill's `scripts/` |
+| `roblox-release-automation` | What an agent can automate in a release (Open Cloud publish, server restart, passes, products, config) vs what the user must do (create game, maturity questionnaire, icon, thumbnails, public release), API key scopes per step, and what to ask when a permission is missing |
+| `roblox-pitfalls` | Field notes: Open Cloud publish 409, Studio vs live asset loading, Creator Store 403, testing through Studio MCP with bot scenarios, Roblox Cube mesh generation, teleport/DataStore/light/texture/terrain limits |
+| `roblox-blender-export` | Blender meshes into Studio: scale, pivot, axis, FBX export call, palette textures, triangle budgets, upload |
+| `roblox-store-art-pack` | Any genre: Creator Store picks and quarantine, map composition check, game icon and thumbnails. Bright world palette for simulator/tycoon games |
+| `roblox-ui-typography` | Fonts and text for any genre: built-in and Creator Store fonts (no uploads), display and body pair per genre, phone readability, stroke and text performance, numbers, fonts for Korean and other languages |
+| `roblox-ui-mobile` | Phone-first UI for any genre: which Device Simulator presets to test on and why (player share, real safe frames), build order, HUD around the touch controls, how panels open (size, dim or blur, which HUD stays, close, grid, timing) with a tested PanelStage module, keyboard, tablet and desktop differences |
+| `roblox-ui-layout` | Any genre: one placement and size standard for phone, tablet, desktop and console, with Roblox's reserved zones in px (top bar, thumbstick, jump, hotbar, chat), insets, scaling, touch and text floors, TV-safe area and a device check script |
+| `roblox-ui-genre-studs` | Simulator/tycoon games only: stud-style UI with outlines, lips, gradients, HUD zones, motion |
+| `roblox-ui-genre-scifi` | Sci-fi, military, tower defense and shooter UI without uploads: cut-corner glass panels, hazard stripes, segmented wave bars (tested script), store frame art vs primitives, look check against the mockup |
 
 ## Works best with
 
