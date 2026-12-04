@@ -126,6 +126,7 @@ bpy.ops.export_scene.fbx(filepath=OUT, use_selection=True, object_types={'MESH'}
      The depth works on the longest side, so a long tail or wings lower the blocks tall.
   3. Color each block from the source part it sits in. Low-res: one flat color per part, and grow small parts (eyes, spikes) by half a block or they vanish. High-res: add plus or minus 10-15 percent brightness per block for the hand-shaded look.
   4. Use the same density for every model in the game (creatures, trees, rocks).
+- Optional: with the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-blender-export), the Roblox design MCP from the makers of these skills), its asset packs are ready voxel FBX sets for your own upload, each with a Luau module that sets the pieces up after the import: 76 jointed block animals in six colour grades, and a 27-piece winter set (`list_kit_packs`, read 2026-12-04). They are paid by card, not with credits: `buy_kit_pack` with `dry_run` true returns the price, and the agent asks the user before buying (prices at rodesigner.com/packs).
 - Detail under about 4 px at play distance averages away: at 15 studs and 70 FOV, 1 stud is about 36 px. Make features bigger than feels natural.
 
 ## 5. Studio import settings
