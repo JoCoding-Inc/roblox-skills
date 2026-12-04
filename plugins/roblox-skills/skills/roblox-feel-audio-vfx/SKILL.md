@@ -164,7 +164,7 @@ Sound effects, music and ambience live in `roblox-audio`: event sound map, mix, 
 
 ## 3b. Feedback layers and rules
 
-This section is the guide: which layers fire per moment, and the rules they follow. Code and art are not kept in the skill. With the RoDesigner MCP connected (rodesigner.com, the Roblox design MCP from the makers of these skills), its free kit pack `fx` (`list_kit_packs`, `get_kit_pack`) has effect textures with ready image ids and the engines of sections 3l-3n; camera and screen feedback have no ready module there, so build them to the rules below.
+This section is the guide: which layers fire per moment, and the rules they follow. Code and art are not kept in the skill. With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-feel-audio-vfx), the Roblox design MCP from the makers of these skills), its free kit pack `fx` (`list_kit_packs`, `get_kit_pack`) has effect textures with ready image ids and the engines of sections 3l-3n; camera and screen feedback have no ready module there, so build them to the rules below.
 
 The owner judged two versions of one test place in Studio (field note, 2026-11-12): one burst, one number and one shake per hit read as "simple"; the layered version below was accepted as the direction. Nothing was checked on a phone, and every number is judgment unless it carries another label.
 
