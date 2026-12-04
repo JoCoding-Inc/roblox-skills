@@ -46,7 +46,7 @@ Mark each PASS with evidence (screenshot, dashboard, readback). Hard gates block
 6. Tested on a low-end phone and at the device simulator sizes (`roblox-engine-2026` section 3).
 
 **Soft gates (benchmark)**
-7. Thumbnails: 3 or more at launch, 2-5 of them active for Home thumbnail personalization (Roblox reports +8.5% average qualified play-through rate); plan 8 or more by month three. Icon and thumbnail craft: `roblox-store-art-pack` section 5. With the RoDesigner MCP connected (rodesigner.com, the Roblox design MCP from the makers of these skills), `generate_game_asset` kind `thumbnail` (16:9, 1920x1080; the primary logo as `logo_url`) drafts each in the project's style (credits, `dry_run` first).
+7. Thumbnails: 3 or more at launch, 2-5 of them active for Home thumbnail personalization (Roblox reports +8.5% average qualified play-through rate); plan 8 or more by month three. Icon and thumbnail craft: `roblox-store-art-pack` section 5. With the RoDesigner MCP connected ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-launch-benchmarks), the Roblox design MCP from the makers of these skills), `generate_game_asset` kind `thumbnail` (16:9, 1920x1080; the primary logo as `logo_url`) drafts each in the project's style (credits, `dry_run` first).
 8. Description: 250-900 characters, controls and how-to-play first.
 9. Max players: inside 7-30; justify values outside it.
 10. Passes: 4-8 live at launch with prices from the ladder (99, 149, 199, 299, 399, 499, 799); no price above 800 before there is player demand.

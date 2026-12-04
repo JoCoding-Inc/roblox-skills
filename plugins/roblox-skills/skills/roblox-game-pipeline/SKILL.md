@@ -294,7 +294,7 @@ Update the brief, list the tasks affected, and say the rework cost in one line b
 
 ## 10. Optional: RoDesigner (only when connected or the user asks)
 
-RoDesigner (rodesigner.com) is the Roblox design MCP from the makers of these skills. It keeps one project per game (the brief, the style and every generated asset) and adds reference screens from top games with measured layouts, a UI linter, kit packs, the design guide (text drawn from these skills) and art in the game's style. It makes no 3D meshes, video or seamless textures: those stay on the free routes or another tool the user has connected. Each moment below lists the free route first. The tools below are from its tool guide (2026-11-30); when a call fails, list the server's tools and trust that list.
+RoDesigner ([rodesigner.com](https://rodesigner.com/?utm_source=roblox-skills&utm_medium=skill&utm_campaign=roblox-game-pipeline)) is the Roblox design MCP from the makers of these skills. It keeps one project per game (the brief, the style and every generated asset) and adds reference screens from top games with measured layouts, a UI linter, kit packs, the design guide (text drawn from these skills) and art in the game's style. It makes no 3D meshes, video or seamless textures: those stay on the free routes or another tool the user has connected. Each moment below lists the free route first. The tools below are from its tool guide (2026-11-30); when a call fails, list the server's tools and trust that list.
 
 | Tool | Cost | Use |
 |---|---|---|
