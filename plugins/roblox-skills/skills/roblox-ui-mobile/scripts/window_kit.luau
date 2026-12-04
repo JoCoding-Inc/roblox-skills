@@ -30,6 +30,9 @@ local TweenService = game:GetService("TweenService")
 
 local Kit = {}
 
+-- the kit release this file was last changed in (ShopPage and SpinWheel need 0.1.81 or newer)
+Kit.VERSION = "0.1.94"
+
 -- seconds; measured on a designer's window and on live games (section 4 and 4a)
 Kit.TIMES = {
 	shell = 0.2, -- the window grows in with a small overshoot
@@ -1164,6 +1167,12 @@ function Kit.open(root: GuiObject, groups: { Group }?, options: { shell: boolean
 	end
 	Kit.settle(root)
 	if opt.shell ~= false then
+		if not openRoots[root] then
+			-- a window destroyed while open (no Kit.close) leaves the list with it
+			root.Destroying:Once(function()
+				openRoots[root] = nil
+			end)
+		end
 		openRoots[root] = true -- Kit.count keeps its "+N" off an open window
 	end
 	local plan = {}
@@ -1756,6 +1765,7 @@ function Kit.grid(
 		ring = nil :: Frame?,
 	}
 	local serial = 0 -- a show() or select() that came later cancels what an earlier one scheduled
+	local ringLine: UIStroke? = nil -- the selection ring's outline
 
 	local function spot(i: number): Vector2 -- the middle of cell i
 		local c, r = (i - 1) % columns, (i - 1) // columns
@@ -1832,11 +1842,12 @@ function Kit.grid(
 			}, container)
 			local corner = card:FindFirstChildOfClass("UICorner") or card:FindFirstChildWhichIsA("UICorner", true)
 			make("UICorner", { CornerRadius = UDim.new(0, (corner and corner.CornerRadius.Offset or 8) + ringOut) }, ring)
-			make("UIStroke", { Color = opt.ring, Thickness = ringWidth, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ring)
+			ringLine = make("UIStroke", { Color = opt.ring, Thickness = ringWidth, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ring)
 			ring:SetAttribute("KitTransient", true)
 			self.ring = ring
 		end
-		local stroke = ring:FindFirstChildOfClass("UIStroke") :: UIStroke
+		-- held, not looked up: the ring's delayed return after a re-sort can run after its window was destroyed
+		local stroke = ringLine :: UIStroke
 		local to = Vector2.new(card.Position.X.Offset, card.Position.Y.Offset)
 		local sc = ownScale(ring)
 		stop(ring, "move")
@@ -2046,9 +2057,15 @@ end
 
 -- ---------- rewards: fly to a counter, count up ----------
 
--- a full-size layer on top of the ScreenGui that draws above (the higher DisplayOrder of the two)
+-- a full-size layer on top of the ScreenGui that draws above (the higher DisplayOrder of the two). A gui on no
+-- screen (its window was destroyed while a reward was on the way to it) gets a layer on no screen: the effect runs
+-- unseen, its callbacks still fire, each piece is destroyed at its end as usual and the layer goes with the last
+-- reference to it. Indexing a missing ScreenGui here was a live fault when a window closed mid-flight.
 local function overlayOf(gui: GuiObject, other: GuiObject?): GuiObject
 	local screen = gui:FindFirstAncestorWhichIsA("LayerCollector") :: any
+	if not screen then
+		return make("Frame", { Name = "KitOverlay", Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Active = false }, nil)
+	end
 	local second = other and other:FindFirstAncestorWhichIsA("LayerCollector") :: any
 	if second and second ~= screen and second:IsA("ScreenGui") and screen:IsA("ScreenGui") and second.DisplayOrder > screen.DisplayOrder then
 		screen = second
@@ -2092,7 +2109,8 @@ function Kit.count(label: TextLabel, from: number, to: number, options: { time: 
 			s.Scale = 1.15 - 0.15 * e
 		end)
 	end)
-	if opt.plus ~= false and to ~= from then
+	-- a counter on no screen (its window was destroyed while the reward flew to it) gets no "+N": nobody would see it
+	if opt.plus ~= false and to ~= from and label:FindFirstAncestorWhichIsA("LayerCollector") then
 		local layer = overlayOf(label)
 		local sL = scaleAbove(layer)
 		local c = centerIn(layer, label)
@@ -2194,14 +2212,15 @@ function Kit.count(label: TextLabel, from: number, to: number, options: { time: 
 		}, layer)
 		-- the outline is a dark shade of the text's own colour: a salmon "-150" in the old dark green outline read as
 		-- "flat grey" to a judge
-		make("UIStroke", { Color = tint:Lerp(Color3.new(0, 0, 0), 0.82), Thickness = math.max(2, 2 * k) }, plus)
+		-- held here, not looked up each frame: a window destroyed mid-rise takes the label's children with it
+		local line = make("UIStroke", { Color = tint:Lerp(Color3.new(0, 0, 0), 0.82), Thickness = math.max(2, 2 * k) }, plus)
 		local ps = scaleOf(plus)
 		run(plus, "move", 0, 0.7, Quad, Out, function(e, raw)
 			plus.Position = UDim2.fromOffset(at.X + travel.X * e, at.Y + travel.Y * e)
 			ps.Scale = raw < 0.15 and 0.6 + 0.5 * raw / 0.15 or math.max(1, 1.1 - (raw - 0.15))
 			local a = raw < 0.6 and 0 or (raw - 0.6) / 0.4
 			plus.TextTransparency = a
-			;(plus:FindFirstChildOfClass("UIStroke") :: UIStroke).Transparency = a
+			line.Transparency = a
 		end, function()
 			plus:Destroy()
 		end)
@@ -2803,7 +2822,7 @@ function Kit.banner(parent: Instance, o: { title: string?, sub: string?, color: 
 	end
 	local subLine = make("UIStroke", { Thickness = 1.5 }, sub)
 	-- the picture in a medallion over the ribbon
-	local medallion, artHolder = nil, nil
+	local medallion, artHolder, medalRing = nil, nil, nil
 	if opt.art then
 		medallion = make("Frame", {
 			Name = "Medal",
@@ -2814,7 +2833,7 @@ function Kit.banner(parent: Instance, o: { title: string?, sub: string?, color: 
 			ZIndex = z + 4,
 		}, root)
 		make("UICorner", { CornerRadius = UDim.new(1, 0) }, medallion)
-		make("UIStroke", { Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, medallion)
+		medalRing = make("UIStroke", { Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, medallion)
 		make("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.72, 0.72, 0.72)) }, medallion)
 		artHolder = make("Frame", { Name = "Art", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = z + 5 }, medallion)
 	end
@@ -2859,8 +2878,8 @@ function Kit.banner(parent: Instance, o: { title: string?, sub: string?, color: 
 		subTab.Visible = sub.Text ~= ""
 		if medallion then
 			medallion.BackgroundColor3 = shade(c, -0.45)
-			local ring = medallion:FindFirstChildOfClass("UIStroke") :: UIStroke
-			ring.Color = shade(c, 0.45)
+			-- held, not looked up: set() may come after the window that held the banner was destroyed
+			;(medalRing :: UIStroke).Color = shade(c, 0.45)
 			if art then
 				artHolder:ClearAllChildren()
 				local copy = art:Clone()
@@ -3151,6 +3170,13 @@ function Kit.callout(card: GuiObject, target: GuiObject, options: { hold: number
 	end
 	local screen = card:FindFirstAncestorWhichIsA("LayerCollector") :: any
 	local box = within or screen
+	if not box then -- on no screen (its window was destroyed before the answer came): nothing to show
+		card.Visible = false
+		if opt.done then
+			task.defer(opt.done)
+		end
+		return
+	end
 	local bp, bz = box.AbsolutePosition, box.AbsoluteSize
 	local tp, tz = target.AbsolutePosition, target.AbsoluteSize
 	local cp, cz = card.AbsolutePosition, card.AbsoluteSize
@@ -3466,8 +3492,9 @@ function Kit.scrim(gui: ScreenGui, o: { color: Color3?, transparency: number?, t
 	return {
 		frame = frame,
 		show = function()
-			frame.Visible = true
+			-- the fade first: starting it ends a hide still in flight, whose last step hides the frame
 			to(opt.transparency or 0.45)
+			frame.Visible = true
 		end,
 		hide = function()
 			to(1, function()
@@ -3611,14 +3638,14 @@ function Kit.tabs(parent: Instance, items: { { key: string, text: string, count:
 	local off = shade(track, 0.72)
 	local self = { root = root, pill = pill, buttons = {} :: { [string]: TextButton }, key = items[1].key }
 	local texts = {}
+	local lines = {} :: { [string]: UIStroke } -- held, not looked up: the pill's slide can end after its window was destroyed
 	local function caption(item): string
 		return item.count and (item.text .. "  " .. item.count) or item.text
 	end
 	local function paint()
 		for key, button in self.buttons do
 			button.TextColor3 = key == self.key and on or off
-			local line = button:FindFirstChildOfClass("UIStroke") :: UIStroke
-			line.Enabled = key == self.key and onLine ~= nil and Kit.LOOK.textOutline > 0
+			lines[key].Enabled = key == self.key and onLine ~= nil and Kit.LOOK.textOutline > 0
 		end
 	end
 	for i, item in items do
@@ -3638,7 +3665,7 @@ function Kit.tabs(parent: Instance, items: { { key: string, text: string, count:
 			button.FontFace = face
 			button.TextSize = Kit.textSize(button.TextSize, face)
 		end
-		make("UIStroke", { Color = onLine or on, Thickness = 1.5, Enabled = false }, button)
+		lines[item.key] = make("UIStroke", { Color = onLine or on, Thickness = 1.5, Enabled = false }, button)
 		if opt.hit then
 			local k = scaleAbove(button)
 			if h * k < opt.hit then
